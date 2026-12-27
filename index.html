@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="both" class="is-locked">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Halaman ucapan ulang tahun spesial untuk Repa (25 November 2007) dan Panya (28 November 2007)." />
+  <title>Selamat Ulang Tahun, Repa &amp; Panya</title>
+
+  <!-- Favicon inline SVG supaya tidak memicu error 404 favicon.ico -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23A86A3D'/%3E%3Cstop offset='100%25' stop-color='%23C86B84'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 46s-14-8.4-14-18.5C18 22.8 21.8 19 26.2 19c2.7 0 4.6 1.5 5.8 3.2C33.2 20.5 35.1 19 37.8 19 42.2 19 46 22.8 46 27.5 46 37.6 32 46 32 46z' fill='%23FFF7F2'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts estetik (dengan fallback font sistem di CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <!-- ===== LAPISAN LATAR BELAKANG HALUS (CROSSFADE ANTAR TEMA) ===== -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-layer bg-layer--both"></div>
+    <div class="bg-layer bg-layer--repa"></div>
+    <div class="bg-layer bg-layer--panya"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <!-- ===== DEKORASI PARTIKEL, BALON & MOTIF TEMA (RINGAN CSS/SVG) ===== -->
+  <div class="ambient-decor" aria-hidden="true">
+    <div class="floating-motifs" id="floating-motifs"></div>
+    <div class="floating-balloons" id="floating-balloons"></div>
+  </div>
+
+  <!-- ===== KANVAS KONFETI ===== -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===== 1. LAYAR PEMBUKA (WELCOME OVERLAY) ===== -->
+  <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-bg" aria-hidden="true">
+      <div class="welcome-orb welcome-orb--left"></div>
+      <div class="welcome-orb welcome-orb--right"></div>
+      <div class="welcome-ribbon welcome-ribbon--tl"></div>
+      <div class="welcome-ribbon welcome-ribbon--br"></div>
+    </div>
+
+    <div class="welcome-card">
+      <div class="welcome-badge-row">
+        <span class="mini-pill mini-pill--repa">25 Nov 2007</span>
+        <span class="welcome-sparkle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z" />
+          </svg>
+        </span>
+        <span class="mini-pill mini-pill--panya">28 Nov 2007</span>
+      </div>
+
+      <div class="welcome-seal" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="68" height="68" fill="none">
+          <circle cx="40" cy="40" r="36" fill="url(#sealGrad)" />
+          <circle cx="40" cy="40" r="30" stroke="#FFF9F4" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 3" />
+          <path d="M40 53.5s-14-8.4-14-18.3c0-4.4 3.5-8 7.8-8 2.7 0 5 1.4 6.2 3.5 1.2-2.1 3.5-3.5 6.2-3.5 4.3 0 7.8 3.6 7.8 8 0 9.9-14 18.3-14 18.3z" fill="#FFF9F4" />
+          <defs>
+            <linearGradient id="sealGrad" x1="8" y1="8" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#A86A3D" />
+              <stop offset="1" stop-color="#C86B84" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <p class="welcome-eyebrow" id="welcome-eyebrow">Sebuah hadiah kecil untuk dua sahabat tersayang</p>
+      <h1 class="welcome-title" id="welcome-title">Repa &amp; Panya</h1>
+      <p class="welcome-subtitle" id="welcome-subtitle">
+        Dua jiwa hangat yang lahir berdekatan di bulan November. Tekan tombol di bawah untuk membuka ucapan, kue ulang tahun, galeri kenangan, dan surat spesial.
+      </p>
+
+      <button type="button" id="btn-open-gift" class="btn-primary btn-welcome">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+          <path d="M12 8v13"></path>
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+        </svg>
+        <span id="welcome-btn-text">Buka Hadiah Ulang Tahun</span>
+      </button>
+
+      <p class="welcome-note">
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== NAVIGASI & PENGUBAH TEMA (STICKY) ===== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#beranda" class="brand-mark" aria-label="Kembali ke atas">
+        <span class="brand-dot brand-dot--repa" aria-hidden="true"></span>
+        <span class="brand-dot brand-dot--panya" aria-hidden="true"></span>
+        <span class="brand-text" id="brand-text">November Duo</span>
+      </a>
+
+      <div class="theme-switcher" role="tablist" aria-label="Pilih tema ulang tahun">
+        <span class="theme-slider" id="theme-slider" aria-hidden="true"></span>
+        <button type="button" class="theme-btn is-active" role="tab" aria-selected="true" data-theme-option="both">
+          <span>Keduanya</span>
+        </button>
+        <button type="button" class="theme-btn" role="tab" aria-selected="false" data-theme-option="repa">
+          <span class="swatch swatch--repa" aria-hidden="true"></span>
+          <span>Repa</span>
+        </button>
+        <button type="button" class="theme-btn" role="tab" aria-selected="false" data-theme-option="panya">
+          <span class="swatch swatch--panya" aria-hidden="true"></span>
+          <span>Panya</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== DEKORASI BUNTING FLAGS ===== -->
+  <div class="bunting-strip" aria-hidden="true">
+    <svg class="bunting-svg" viewBox="0 0 1200 92" preserveAspectRatio="xMidYMin slice">
+      <path d="M-20,10 Q300,72 600,26 T1220,12" fill="none" stroke="var(--bunting-cord)" stroke-width="2" stroke-linecap="round" />
+      <g class="bunting-flags">
+        <path class="flag f1" d="M62,25 L108,33 L76,74 Z" />
+        <path class="flag f2" d="M138,38 L184,44 L154,84 Z" />
+        <path class="flag f3" d="M214,47 L260,50 L234,89 Z" />
+        <path class="flag f4" d="M294,52 L340,51 L318,90 Z" />
+        <path class="flag f1" d="M374,50 L420,46 L402,86 Z" />
+        <path class="flag f2" d="M454,43 L500,37 L486,78 Z" />
+        <path class="flag f3" d="M534,33 L580,27 L569,68 Z" />
+        <path class="flag f4" d="M620,24 L666,22 L652,64 Z" />
+        <path class="flag f1" d="M700,21 L746,21 L730,63 Z" />
+        <path class="flag f2" d="M780,22 L826,25 L808,67 Z" />
+        <path class="flag f3" d="M860,26 L906,29 L886,71 Z" />
+        <path class="flag f4" d="M940,30 L986,31 L966,73 Z" />
+        <path class="flag f1" d="M1020,29 L1066,26 L1048,68 Z" />
+        <path class="flag f2" d="M1100,22 L1146,16 L1132,59 Z" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== KONTEN UTAMA ===== -->
+  <main class="page-main" id="beranda">
+    <!-- 2. HERO SECTION (MODE KEDUANYA / REPA / PANYA) -->
+    <section class="hero-section">
+      <!-- Mode Keduanya: Split-Screen / Dua Kartu Berdampingan -->
+      <div class="hero-panel hero-panel--both" id="hero-both">
+        <div class="hero-intro reveal">
+          <span class="section-eyebrow">Perayaan November Spesial</span>
+          <h1 class="hero-main-title" id="both-title">Selamat Ulang Tahun,<br /><span class="title-duo-names">Repa &amp; Panya</span></h1>
+          <p class="hero-main-subtitle" id="both-subtitle"></p>
+        </div>
+
+        <div class="split-cards reveal">
+          <!-- Kartu Kiri: Repa (Coklat) -->
+          <article class="duo-card duo-card--repa">
+            <div class="duo-card-decor" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 2l2.2 6.6L20.8 11l-6.6 2.2L12 19.8l-2.2-6.6L3.2 11l6.6-2.2L12 2z" />
+              </svg>
+            </div>
+            <div class="duo-date-row">
+              <span class="duo-date" id="duo-repa-date">25 November 2007</span>
+              <span class="duo-age" id="duo-repa-age"></span>
+            </div>
+            <div class="duo-monogram duo-monogram--repa" aria-hidden="true">R</div>
+            <h2 class="duo-name" id="duo-repa-name">Repa</h2>
+            <p class="duo-tagline" id="duo-repa-tagline"></p>
+            <p class="duo-quote" id="duo-repa-short"></p>
+            <button type="button" class="btn-duo btn-duo--repa" data-select-theme="repa">
+              <span>Buka Ruang Repa</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </article>
+
+          <!-- Pita Penghubung Tengah -->
+          <div class="duo-bridge" aria-hidden="true">
+            <div class="duo-bridge-badge">
+              <span>25</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M12 21s-7.5-4.6-7.5-10.2C4.5 7.9 6.7 5.8 9.2 5.8c1.5 0 2.3.8 2.8 1.6.5-.8 1.3-1.6 2.8-1.6 2.5 0 4.7 2.1 4.7 5C19.5 16.4 12 21 12 21z" />
+              </svg>
+              <span>28</span>
+            </div>
+          </div>
+
+          <!-- Kartu Kanan: Panya (Pink) -->
+          <article class="duo-card duo-card--panya">
+            <div class="duo-card-decor" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 21s-8-5-8-10.8C4 7.1 6.4 4.8 9.1 4.8c1.6 0 2.4.9 2.9 1.7.5-.8 1.3-1.7 2.9-1.7 2.7 0 5.1 2.3 5.1 5.4C20 16 12 21 12 21z" />
+              </svg>
+            </div>
+            <div class="duo-date-row">
+              <span class="duo-date" id="duo-panya-date">28 November 2007</span>
+              <span class="duo-age" id="duo-panya-age"></span>
+            </div>
+            <div class="duo-monogram duo-monogram--panya" aria-hidden="true">P</div>
+            <h2 class="duo-name" id="duo-panya-name">Panya</h2>
+            <p class="duo-tagline" id="duo-panya-tagline"></p>
+            <p class="duo-quote" id="duo-panya-short"></p>
+            <button type="button" class="btn-duo btn-duo--panya" data-select-theme="panya">
+              <span>Buka Ruang Panya</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </article>
+        </div>
+
+        <!-- Mini Timeline November -->
+        <div class="november-strip glass-card reveal">
+          <div class="nov-node">
+            <span class="nov-day nov-day--repa">25</span>
+            <span class="nov-label">November · Repa lahir</span>
+          </div>
+          <div class="nov-line" aria-hidden="true">
+            <span class="nov-diff">hanya berjarak 3 hari</span>
+          </div>
+          <div class="nov-node">
+            <span class="nov-day nov-day--panya">28</span>
+            <span class="nov-label">November · Panya lahir</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Fokus: Repa atau Panya -->
+      <div class="hero-panel hero-panel--solo" id="hero-solo" hidden>
+        <div class="solo-card glass-card">
+          <div class="solo-ornament solo-ornament--left" id="solo-ornament-left" aria-hidden="true"></div>
+          <div class="solo-ornament solo-ornament--right" id="solo-ornament-right" aria-hidden="true"></div>
+
+          <span class="solo-date-badge" id="solo-date-badge">25 November 2007</span>
+          <p class="solo-eyebrow" id="solo-eyebrow">Selamat Ulang Tahun</p>
+          <h1 class="solo-title" id="solo-title">Repa</h1>
+          <p class="solo-tagline" id="solo-tagline"></p>
+          <p class="solo-message" id="solo-message"></p>
+
+          <div class="solo-actions">
+            <a href="#kue-section" class="btn-primary">
+              <span>Tiup Lilin Kue</span>
+            </a>
+            <a href="#galeri-section" class="btn-soft">
+              <span>Lihat Galeri Foto</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick jump pills -->
+      <nav class="quick-nav reveal" aria-label="Pintasan bagian halaman">
+        <a href="#kue-section" class="quick-pill">Kue &amp; Lilin</a>
+        <a href="#galeri-section" class="quick-pill">Galeri Polaroid</a>
+        <a href="#surat-section" class="quick-pill">Surat Teman</a>
+      </nav>
+    </section>
+
+    <!-- 4. KUE ULANG TAHUN DENGAN LILIN INTERAKTIF -->
+    <section class="content-section" id="kue-section">
+      <div class="section-heading reveal">
+        <span class="section-eyebrow">Make a Wish</span>
+        <h2 class="section-title" id="cake-section-title">Tiup Lilin &amp; Buat Permohonan</h2>
+        <p class="section-subtitle" id="cake-section-subtitle">
+          Ketuk setiap lilin satu per satu atau tekan tombol di bawah untuk meniup semuanya sekaligus.
+        </p>
+      </div>
+
+      <div class="cake-showcase glass-card reveal">
+        <div class="cake-status-pill" id="cake-status" aria-live="polite">
+          5 dari 5 lilin masih menyala
+        </div>
+
+        <div class="cake-stage" id="cake-stage">
+          <!-- Kue berlapis 2 tingkat berbasis HTML/CSS + SVG ringan -->
+          <div class="cake-wrapper" id="cake-wrapper">
+            <!-- Wadah Lilin (dirender oleh script.js dari CONFIG.kue.jumlahLilin) -->
+            <div class="candles-row" id="candles-row" role="group" aria-label="Lilin ulang tahun interaktif"></div>
+
+            <!-- Tingkat Atas -->
+            <div class="cake-tier cake-tier--top">
+              <div class="cake-frosting-top"></div>
+              <div class="cake-drip-row" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cake-pearls cake-pearls--top" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Tingkat Bawah -->
+            <div class="cake-tier cake-tier--bottom">
+              <div class="cake-frosting-bottom"></div>
+              <div class="cake-drip-row cake-drip-row--bottom" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <!-- Pita Cantik Depan Kue -->
+              <svg class="cake-bow" viewBox="0 0 92 48" aria-hidden="true">
+                <path d="M46 22 C30 6, 8 8, 12 24 C15 35, 32 32, 46 22 Z" fill="var(--cake-accent)" />
+                <path d="M46 22 C62 6, 84 8, 80 24 C77 35, 60 32, 46 22 Z" fill="var(--cake-accent)" />
+                <path d="M42 24 L30 44 L40 40 L45 27 Z" fill="var(--cake-accent-dark)" />
+                <path d="M50 24 L62 44 L52 40 L47 27 Z" fill="var(--cake-accent-dark)" />
+                <circle cx="46" cy="22" r="6" fill="var(--cake-highlight)" />
+              </svg>
+              <div class="cake-pearls cake-pearls--bottom" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Piring & Kaki Kue -->
+            <div class="cake-plate" aria-hidden="true">
+              <div class="cake-plate-rim"></div>
+              <div class="cake-plate-stand"></div>
+              <div class="cake-plate-base"></div>
+            </div>
+            <div class="cake-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="cake-controls">
+          <button type="button" id="btn-blow-all" class="btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+              <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+              <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+            </svg>
+            <span>Tiup Semua Lilin</span>
+          </button>
+          <button type="button" id="btn-relight" class="btn-soft">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Nyalakan Lagi</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GALERI FOTO POLAROID (5 REPA + 5 PANYA = 10 FOTO) -->
+    <section class="content-section" id="galeri-section">
+      <div class="section-heading reveal">
+        <span class="section-eyebrow">Kenangan Berharga</span>
+        <h2 class="section-title">Galeri Foto Polaroid</h2>
+      </div>
+
+      <!-- Filter kecil opsional di dalam galeri saat sedang di mode Repa / Panya -->
+      <div class="gallery-switch-note reveal" id="gallery-switch-note" hidden>
+        <span id="gallery-switch-text">Menampilkan galeri pilihanmu</span>
+        <button type="button" class="text-link-btn" id="btn-show-all-galleries">Tampilkan kedua galeri</button>
+      </div>
+
+      <!-- Galeri Repa -->
+      <div class="gallery-group gallery-group--repa reveal" id="gallery-repa-group">
+        <div class="gallery-group-header">
+          <div class="gallery-badge gallery-badge--repa">
+            <span class="swatch swatch--repa" aria-hidden="true"></span>
+            <span id="gallery-repa-title">Galeri Repa</span>
+          </div>
+          <span class="gallery-date-meta" id="gallery-repa-meta">25 November 2007</span>
+        </div>
+        <div class="polaroid-grid" id="polaroid-grid-repa"></div>
+      </div>
+
+      <!-- Galeri Panya -->
+      <div class="gallery-group gallery-group--panya reveal" id="gallery-panya-group">
+        <div class="gallery-group-header">
+          <div class="gallery-badge gallery-badge--panya">
+            <span class="swatch swatch--panya" aria-hidden="true"></span>
+            <span id="gallery-panya-title">Galeri Panya</span>
+          </div>
+          <span class="gallery-date-meta" id="gallery-panya-meta">28 November 2007</span>
+        </div>
+        <div class="polaroid-grid" id="polaroid-grid-panya"></div>
+      </div>
+    </section>
+
+    <!-- 6. SURAT / PESAN DARI TEMAN (RAKA & RENITA) -->
+    <section class="content-section" id="surat-section">
+      <div class="section-heading reveal">
+        <span class="section-eyebrow">Pesan Hangat</span>
+        <h2 class="section-title">Surat dari Teman-Teman</h2>
+        <p class="section-subtitle" id="letters-subtitle">
+          Surat terpisah dari Raka dan Renita untuk Repa dan Panya. Klik setiap amplop untuk membukanya.
+        </p>
+      </div>
+
+      <div class="envelopes-grid reveal" id="envelopes-grid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer reveal">
+      <div class="footer-card glass-card">
+        <p class="footer-script" id="footer-script">Selamanya bersahabat, dua bintang November</p>
+        <p class="footer-copy" id="footer-copy">
+          Dibuat dengan penuh kehangatan untuk Repa (25 November 2007) &amp; Panya (28 November 2007).
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===== 7. PEMUTAR MUSIK MINI (FLOATING DOCK) ===== -->
+  <aside class="music-dock" id="music-dock" aria-label="Pemutar musik latar">
+    <!-- Daftar lagu yang bisa dibuka ke atas -->
+    <div class="tracklist-popover" id="tracklist-popover" hidden>
+      <div class="tracklist-header">
+        <span>Daftar Putar (3 Lagu)</span>
+        <button type="button" class="icon-btn icon-btn--xs" id="btn-close-tracklist" aria-label="Tutup daftar lagu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="tracklist-items" id="tracklist-items"></div>
+    </div>
+
+    <!-- Tampilan penuh (expanded) -->
+    <div class="dock-expanded" id="dock-expanded">
+      <div class="dock-top">
+        <div class="vinyl-wrap" aria-hidden="true">
+          <div class="vinyl-disc" id="vinyl-disc">
+            <div class="vinyl-label"></div>
+          </div>
+        </div>
+
+        <div class="track-meta">
+          <p class="track-title" id="track-title">Judul Lagu 1</p>
+          <p class="track-artist" id="track-artist">Artis 1</p>
+          <p class="track-hint" id="track-hint" hidden></p>
+        </div>
+
+        <div class="dock-top-actions">
+          <button type="button" class="icon-btn" id="btn-toggle-tracklist" aria-expanded="false" aria-controls="tracklist-popover" title="Daftar lagu" aria-label="Buka daftar lagu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path>
+              <circle cx="3.5" cy="6" r="1" fill="currentColor"></circle>
+              <circle cx="3.5" cy="12" r="1" fill="currentColor"></circle>
+              <circle cx="3.5" cy="18" r="1" fill="currentColor"></circle>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-minimize-player" title="Perkecil pemutar" aria-label="Perkecil pemutar musik">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="dock-progress">
+        <span class="time-label" id="time-current">0:00</span>
+        <input type="range" id="seek-slider" class="seek-slider" min="0" max="100" step="0.1" value="0" aria-label="Geser posisi lagu" />
+        <span class="time-label" id="time-total">0:00</span>
+      </div>
+
+      <div class="dock-controls">
+        <button type="button" class="ctrl-btn" id="btn-prev" title="Lagu sebelumnya" aria-label="Lagu sebelumnya">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+          </svg>
+        </button>
+
+        <button type="button" class="ctrl-btn ctrl-btn--seek" id="btn-rew-10" title="Mundur 10 detik" aria-label="Mundur 10 detik">
+          <span>-10s</span>
+        </button>
+
+        <button type="button" class="ctrl-btn ctrl-btn--play" id="btn-play-pause" title="Putar atau jeda" aria-label="Putar musik">
+          <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+        </button>
+
+        <button type="button" class="ctrl-btn ctrl-btn--seek" id="btn-fwd-10" title="Maju 10 detik" aria-label="Maju 10 detik">
+          <span>+10s</span>
+        </button>
+
+        <button type="button" class="ctrl-btn" id="btn-next" title="Lagu berikutnya" aria-label="Lagu berikutnya">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tampilan ringkas (minimized) -->
+    <div class="dock-mini" id="dock-mini" hidden>
+      <div class="vinyl-disc vinyl-disc--mini" id="vinyl-disc-mini" aria-hidden="true">
+        <div class="vinyl-label"></div>
+      </div>
+      <span class="dock-mini-title" id="dock-mini-title">Lagu 1</span>
+      <button type="button" class="ctrl-btn ctrl-btn--mini-play" id="btn-mini-play" aria-label="Putar atau jeda musik">
+        <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+      </button>
+      <button type="button" class="icon-btn icon-btn--xs" id="btn-expand-player" title="Buka pemutar musik" aria-label="Buka pemutar musik penuh">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Elemen audio HTML5 (preload="none" agar tidak spam error sebelum user interaksi) -->
+    <audio id="bg-audio" preload="none"></audio>
+  </aside>
+
+  <!-- ===== MODAL LIGHTBOX GALERI ===== -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-dialog">
+      <button type="button" class="modal-close lightbox-close" id="lightbox-close" aria-label="Tutup pratinjau foto">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="lightbox-frame">
+        <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Foto sebelumnya">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="lightbox-media" id="lightbox-media"></div>
+
+        <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Foto berikutnya">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-footer">
+        <span class="lightbox-owner" id="lightbox-owner">Repa</span>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <span class="lightbox-counter" id="lightbox-counter">1 / 5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL BACA SURAT TEMAN ===== -->
+  <div class="modal-backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title" hidden>
+    <div class="letter-dialog">
+      <button type="button" class="modal-close" id="letter-close" aria-label="Tutup surat">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="letter-paper">
+        <div class="letter-top-meta">
+          <span class="letter-for-pill" id="letter-for-pill">Untuk Keduanya</span>
+          <span class="letter-date" id="letter-date">November</span>
+        </div>
+
+        <h3 class="letter-modal-title" id="letter-modal-title">Judul Surat</h3>
+        <div class="letter-divider" aria-hidden="true"></div>
+        <div class="letter-body" id="letter-body"></div>
+
+        <div class="letter-signoff">
+          <span class="letter-signoff-text" id="letter-signoff-text">Salam hangat,</span>
+          <span class="letter-from-name" id="letter-from-name">Pengirim</span>
+        </div>
+
+        <div class="letter-actions">
+          <button type="button" class="btn-soft btn-sm" id="letter-prev">← Surat Sebelumnya</button>
+          <button type="button" class="btn-primary btn-sm" id="letter-next">Surat Berikutnya →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== POPUP HARAPAN SETELAH LILIN PADAM ===== -->
+  <div class="modal-backdrop" id="wish-modal" role="dialog" aria-modal="true" aria-labelledby="wish-title" hidden>
+    <div class="wish-dialog glass-card">
+      <div class="wish-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="54" height="54" fill="none">
+          <circle cx="24" cy="24" r="22" fill="var(--accent-soft)" />
+          <path d="M24 8l3.1 9.5L36.6 20.6l-9.5 3.1L24 33.2l-3.1-9.5-9.5-3.1 9.5-3.1L24 8z" fill="var(--accent)" />
+          <path d="M35 30l1.2 3.3 3.3 1.2-3.3 1.2L35 39l-1.2-3.3-3.3-1.2 3.3-1.2L35 30z" fill="var(--accent-strong)" />
+        </svg>
+      </div>
+      <h3 class="wish-title" id="wish-title">Selamat Ulang Tahun!</h3>
+      <p class="wish-message" id="wish-message">
+        Selamat ulang tahun! Semoga semua harapan baik tercapai.
+      </p>
+      <p class="wish-sub" id="wish-sub"></p>
+      <div class="wish-actions">
+        <button type="button" class="btn-soft" id="wish-relight-btn">Nyalakan Lilin Lagi</button>
+        <button type="button" class="btn-primary" id="wish-close-btn">Aamiin, Terima Kasih</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
